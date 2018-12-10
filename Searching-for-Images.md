@@ -1,3 +1,5 @@
+# Searching for Images from a DPO Mass Digitization Project
+
 OCIO's Digitization Program Office completed a Mass Digitization project of the Living Orchid Collection of Smithsonian Gardens. As part of a new effort to showcase our projects, we used EDANr to search for the images taken during this project. When a plant had flowers, a close-up photograph of the flower was taken. These close-ups were downloaded using EDANr to display in 4k resolution displays at the DPO office. This vignette summarizes the process:
 
 1. Query EDAN for the specimens in the collection
