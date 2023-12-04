@@ -1,5 +1,3 @@
-# Searching for Images from a DPO Mass Digitization Project
-
 OCIO's Digitization Program Office completed a Mass Digitization project of the Living Orchid Collection of Smithsonian Gardens. As part of a new effort to showcase our projects, we used EDANr to search for the images taken during this project. When a plant had flowers, a close-up photograph of the flower was taken. These close-ups were downloaded using EDANr to display in 4k resolution displays at the DPO office. This vignette summarizes the process:
 
 1. Query EDAN for the specimens in the collection
@@ -34,10 +32,13 @@ Run the query, first to get the total number of results EDAN has:
 
 ```{r, eval=FALSE}
 #EDAN query for orchids of Smithsonian Gardens with images
-orchids_query <- "orchid+smithsonian+gardens&fq=online_media_type:\"Images\""
+orchids_query <- "orchid smithsonian gardens&fq=online_media_type:\"Images\""
+orchids_fqs <- "online_media_type:\"Images\""
+
 
 #Get number of results in EDAN
-results <- EDANr::searchEDAN(query = orchids_query, 
+results <- EDANr::edan_metadata_search(query = orchids_query, 
+                             fqs = orchids_fqs,
                              AppID = AppID, 
                              AppKey = AppKey, 
                              rows = 1, 
@@ -55,7 +56,8 @@ Then, loop over the results in steps of 100 results.
 #Loop over each step, getting all the images
 for (i in seq(0, steps)){
   #Query to get the next 100 results
-  results <- EDANr::searchEDAN(query = orchids_query, 
+  results <- EDANr::edan_metadata_search(query = orchids_query, 
+                               fqs = orchids_fqs,
                                AppID = AppID, 
                                AppKey = AppKey, 
                                rows = 100, 
